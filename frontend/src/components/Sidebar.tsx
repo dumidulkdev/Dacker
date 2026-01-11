@@ -10,14 +10,8 @@ const navItems = [
 export default function Sidebar() {
   return (
     <aside className="bg-surface border-r border-slate-200 px-6 py-8 flex flex-col gap-8">
-      <div className="flex items-center gap-3">
-        <div className="h-11 w-11 rounded-xl bg-brandSoft border border-brand/10 flex items-center justify-center">
-          <img src="/logo.png" alt="Dacker logo" className="h-7 w-7 object-contain" />
-        </div>
-        <div>
-          <div className="text-lg font-semibold">Dacker</div>
-          <div className="text-xs text-muted">Container workspace</div>
-        </div>
+      <div className="flex items-center">
+        <img src="/logo.png" alt="Dacker logo" className="h-12 object-contain" />
       </div>
       <nav className="flex flex-col gap-2">
         {navItems.map((item) => (
