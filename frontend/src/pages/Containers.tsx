@@ -1,4 +1,5 @@
 import { useEffect, useMemo, useState } from "react";
+import toast from "react-hot-toast";
 import {
   containerAction,
   fetchContainerDetails,
@@ -9,6 +10,7 @@ import {
   type ContainerInfo
 } from "../api";
 import Modal from "../components/Modal";
+import ConfirmDialog from "../components/ConfirmDialog";
 
 interface ContainersProps {
   searchQuery: string;
@@ -24,6 +26,12 @@ export default function Containers({ searchQuery }: ContainersProps) {
   const [isLoading, setIsLoading] = useState(false);
   const [actionLoadingId, setActionLoadingId] = useState<string | null>(null);
   const [actionLabel, setActionLabel] = useState<string | null>(null);
+  const [confirmState, setConfirmState] = useState<{
+    title: string;
+    description: string;
+    tone?: "default" | "danger";
+    onConfirm: () => void;
+  } | null>(null);
 
   const loadContainers = async () => {
     setIsLoading(true);
@@ -64,6 +72,9 @@ export default function Containers({ searchQuery }: ContainersProps) {
     try {
       await containerAction(id, action);
       loadContainers();
+      toast.success(`Container ${action}ed`);
+    } catch (err) {
+      toast.error((err as Error).message);
     } finally {
       setActionLoadingId(null);
       setActionLabel(null);
@@ -71,33 +82,48 @@ export default function Containers({ searchQuery }: ContainersProps) {
   };
 
   const handleUpdate = async (id: string) => {
-    if (!window.confirm("Pull latest image and restart container?")) {
-      return;
-    }
-    setActionLoadingId(id);
-    setActionLabel("update");
-    try {
-      await updateContainer(id);
-      loadContainers();
-    } finally {
-      setActionLoadingId(null);
-      setActionLabel(null);
-    }
+    setConfirmState({
+      title: "Update container",
+      description: "Pull the latest image and restart this container?",
+      onConfirm: async () => {
+        setConfirmState(null);
+        setActionLoadingId(id);
+        setActionLabel("update");
+        try {
+          await updateContainer(id);
+          loadContainers();
+          toast.success("Container updated");
+        } catch (err) {
+          toast.error((err as Error).message);
+        } finally {
+          setActionLoadingId(null);
+          setActionLabel(null);
+        }
+      }
+    });
   };
 
   const handleRemove = async (id: string) => {
-    if (!window.confirm("Remove this container?")) {
-      return;
-    }
-    setActionLoadingId(id);
-    setActionLabel("delete");
-    try {
-      await removeContainer(id);
-      loadContainers();
-    } finally {
-      setActionLoadingId(null);
-      setActionLabel(null);
-    }
+    setConfirmState({
+      title: "Remove container",
+      description: "Remove this container and delete its writable layer?",
+      tone: "danger",
+      onConfirm: async () => {
+        setConfirmState(null);
+        setActionLoadingId(id);
+        setActionLabel("delete");
+        try {
+          await removeContainer(id);
+          loadContainers();
+          toast.success("Container removed");
+        } catch (err) {
+          toast.error((err as Error).message);
+        } finally {
+          setActionLoadingId(null);
+          setActionLabel(null);
+        }
+      }
+    });
   };
 
   const filteredContainers = useMemo(() => {
@@ -342,6 +368,16 @@ export default function Containers({ searchQuery }: ContainersProps) {
             </pre>
           ) : null}
         </Modal>
+      ) : null}
+      {confirmState ? (
+        <ConfirmDialog
+          title={confirmState.title}
+          description={confirmState.description}
+          tone={confirmState.tone}
+          confirmText={confirmState.tone === "danger" ? "Remove" : "Confirm"}
+          onCancel={() => setConfirmState(null)}
+          onConfirm={confirmState.onConfirm}
+        />
       ) : null}
     </div>
   );

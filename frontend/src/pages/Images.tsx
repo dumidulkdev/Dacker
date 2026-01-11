@@ -1,4 +1,5 @@
 import { useEffect, useMemo, useState } from "react";
+import toast from "react-hot-toast";
 import {
   fetchImageDetails,
   fetchImages,
@@ -7,6 +8,7 @@ import {
   type ImageInfo
 } from "../api";
 import Modal from "../components/Modal";
+import ConfirmDialog from "../components/ConfirmDialog";
 
 interface ImagesProps {
   searchQuery: string;
@@ -18,6 +20,12 @@ export default function Images({ searchQuery }: ImagesProps) {
   const [details, setDetails] = useState<Record<string, unknown> | null>(null);
   const [showRaw, setShowRaw] = useState(false);
   const [error, setError] = useState<string | null>(null);
+  const [confirmState, setConfirmState] = useState<{
+    title: string;
+    description: string;
+    tone?: "default" | "danger";
+    onConfirm: () => void;
+  } | null>(null);
 
   const loadImages = async () => {
     try {
@@ -45,19 +53,38 @@ export default function Images({ searchQuery }: ImagesProps) {
   };
 
   const handleUpdate = async (id: string) => {
-    if (!window.confirm("Pull latest image update?")) {
-      return;
-    }
-    await updateImage(id);
-    loadImages();
+    setConfirmState({
+      title: "Update image",
+      description: "Pull the latest version of this image?",
+      onConfirm: async () => {
+        setConfirmState(null);
+        try {
+          await updateImage(id);
+          loadImages();
+          toast.success("Image updated");
+        } catch (err) {
+          toast.error((err as Error).message);
+        }
+      }
+    });
   };
 
   const handleRemove = async (id: string) => {
-    if (!window.confirm("Remove this image?")) {
-      return;
-    }
-    await removeImage(id);
-    loadImages();
+    setConfirmState({
+      title: "Remove image",
+      description: "Remove this image from the host?",
+      tone: "danger",
+      onConfirm: async () => {
+        setConfirmState(null);
+        try {
+          await removeImage(id);
+          loadImages();
+          toast.success("Image removed");
+        } catch (err) {
+          toast.error((err as Error).message);
+        }
+      }
+    });
   };
 
   const filteredImages = useMemo(() => {
@@ -231,6 +258,16 @@ export default function Images({ searchQuery }: ImagesProps) {
             </pre>
           ) : null}
         </Modal>
+      ) : null}
+      {confirmState ? (
+        <ConfirmDialog
+          title={confirmState.title}
+          description={confirmState.description}
+          tone={confirmState.tone}
+          confirmText={confirmState.tone === "danger" ? "Remove" : "Confirm"}
+          onCancel={() => setConfirmState(null)}
+          onConfirm={confirmState.onConfirm}
+        />
       ) : null}
     </div>
   );

@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
 import { Navigate, Route, Routes } from "react-router-dom";
+import { Toaster } from "react-hot-toast";
 import { FiSearch, FiUser } from "react-icons/fi";
 import { changePassword, clearToken, getToken, login } from "./api";
 import Sidebar from "./components/Sidebar";
@@ -85,6 +86,19 @@ export default function App() {
           <Route path="*" element={<Navigate to="/" replace />} />
         </Routes>
       </main>
+      <Toaster
+        position="top-right"
+        toastOptions={{
+          style: {
+            borderRadius: "14px",
+            background: "#ffffff",
+            color: "#1F2340",
+            border: "1px solid #E2E8F0",
+            boxShadow: "0 18px 40px rgba(15,23,42,0.12)"
+          },
+          duration: 2600
+        }}
+      />
       {forceChange ? (
         <Modal title="Set a new password" onClose={() => {}}>
           <div className="space-y-3">
