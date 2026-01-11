@@ -1,9 +1,9 @@
 import { NavLink } from "react-router-dom";
 
 const navItems = [
-  { label: "Dashboard", to: "/" },
-  { label: "Images", to: "/images" },
-  { label: "Containers", to: "/containers" }
+  { label: "Dashboard", to: "/", icon: "/icons/dashboard.svg" },
+  { label: "Images", to: "/images", icon: "/icons/images.svg" },
+  { label: "Containers", to: "/containers", icon: "/icons/containers.svg" }
 ];
 
 export default function Sidebar() {
@@ -32,15 +32,9 @@ export default function Sidebar() {
             }
             end={item.to === "/"}
           >
-            <span
-              className={`h-2.5 w-2.5 rounded-full ${
-                item.to === "/"
-                  ? "bg-brand"
-                  : item.to === "/images"
-                  ? "bg-[#F9A826]"
-                  : "bg-[#23C9A6]"
-              }`}
-            />
+            <span className="h-9 w-9 rounded-xl bg-white border border-slate-200 flex items-center justify-center">
+              <img src={item.icon} alt="" className="h-5 w-5" />
+            </span>
             {item.label}
           </NavLink>
         ))}

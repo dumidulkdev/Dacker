@@ -56,16 +56,20 @@ export default function App() {
           <div className="flex items-center gap-3">
             <div className="relative">
               <input
-                className="pl-9 pr-4 py-2 rounded-xl border border-slate-200 bg-white text-sm focus:outline-none focus:ring-2 focus:ring-brand/20"
+                className="pl-10 pr-4 py-2 rounded-xl border border-slate-200 bg-white text-sm focus:outline-none focus:ring-2 focus:ring-brand/20"
                 placeholder="Search containers, images..."
                 value={searchQuery}
                 onChange={(event) => setSearchQuery(event.target.value)}
               />
-              <span className="absolute left-3 top-2.5 text-slate-400 text-sm">⌕</span>
+              <img
+                src="/icons/search.svg"
+                alt=""
+                className="absolute left-3 top-2.5 h-4 w-4 opacity-70"
+              />
             </div>
             <div className="flex items-center gap-2 bg-white border border-slate-200 rounded-xl px-3 py-2 text-sm">
-              <span className="h-7 w-7 rounded-full bg-brand text-white flex items-center justify-center text-xs font-semibold">
-                DA
+              <span className="h-7 w-7 rounded-full bg-brandSoft border border-brand/10 flex items-center justify-center">
+                <img src="/icons/user.svg" alt="" className="h-4 w-4" />
               </span>
               <span className="text-muted">Admin</span>
             </div>
