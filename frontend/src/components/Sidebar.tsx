@@ -34,7 +34,20 @@ export default function Sidebar() {
           </NavLink>
         ))}
       </nav>
-      <div className="mt-auto text-xs text-muted">Local socket access required</div>
+      <div className="mt-auto space-y-2 text-xs text-muted">
+        <div>Local socket access required</div>
+        <div>
+          Made by{" "}
+          <a
+            href="https://linktr.ee/dumidulk.dev"
+            target="_blank"
+            rel="noreferrer"
+            className="text-brand hover:underline"
+          >
+            dumidulkdev
+          </a>
+        </div>
+      </div>
     </aside>
   );
 }
