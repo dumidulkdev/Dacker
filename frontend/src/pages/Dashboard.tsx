@@ -183,6 +183,17 @@ export default function Dashboard({ searchQuery }: DashboardProps) {
           )}
         </div>
       </section>
+      <div className="pt-6 text-center text-xs text-muted">
+        Made by{" "}
+        <a
+          href="https://linktr.ee/dumidulk.dev"
+          target="_blank"
+          rel="noreferrer"
+          className="text-brand hover:underline"
+        >
+          dumidulkdev
+        </a>
+      </div>
     </div>
   );
 }
