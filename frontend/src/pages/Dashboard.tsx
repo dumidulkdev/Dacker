@@ -2,7 +2,11 @@ import { useEffect, useMemo, useState } from "react";
 import { fetchContainers, fetchOverview, type ContainerInfo, type Overview } from "../api";
 import StatCard from "../components/StatCard";
 
-export default function Dashboard() {
+interface DashboardProps {
+  searchQuery: string;
+}
+
+export default function Dashboard({ searchQuery }: DashboardProps) {
   const [overview, setOverview] = useState<Overview | null>(null);
   const [containers, setContainers] = useState<ContainerInfo[]>([]);
   const [error, setError] = useState<string | null>(null);
@@ -31,6 +35,17 @@ export default function Dashboard() {
     () => containers.filter((container) => container.status === "running"),
     [containers]
   );
+
+  const filteredRunning = useMemo(() => {
+    const query = searchQuery.trim().toLowerCase();
+    if (!query) {
+      return runningContainers;
+    }
+    return runningContainers.filter((container) => {
+      const haystack = `${container.name} ${container.image} ${container.status}`.toLowerCase();
+      return haystack.includes(query);
+    });
+  }, [runningContainers, searchQuery]);
 
   return (
     <div className="space-y-8">
@@ -137,12 +152,12 @@ export default function Dashboard() {
           <span className="text-muted text-sm">CPU and memory in real time</span>
         </div>
         <div className="grid gap-4 md:grid-cols-2 xl:grid-cols-3">
-          {runningContainers.length === 0 ? (
+          {filteredRunning.length === 0 ? (
             <div className="p-6 rounded-2xl border border-dashed border-slate-200 text-muted">
               No running containers found.
             </div>
           ) : (
-            runningContainers.map((container) => (
+            filteredRunning.map((container) => (
               <div
                 key={container.id}
                 className="bg-white border border-slate-200 rounded-2xl p-5 shadow-[0_16px_40px_rgba(15,23,42,0.08)]"

@@ -14,6 +14,7 @@ export default function App() {
   const [error, setError] = useState<string | null>(null);
   const [newPassword, setNewPassword] = useState("");
   const [confirmPassword, setConfirmPassword] = useState("");
+  const [searchQuery, setSearchQuery] = useState("");
 
   useEffect(() => {
     setToken(getToken());
@@ -57,6 +58,8 @@ export default function App() {
               <input
                 className="pl-9 pr-4 py-2 rounded-xl border border-slate-200 bg-white text-sm focus:outline-none focus:ring-2 focus:ring-brand/20"
                 placeholder="Search containers, images..."
+                value={searchQuery}
+                onChange={(event) => setSearchQuery(event.target.value)}
               />
               <span className="absolute left-3 top-2.5 text-slate-400 text-sm">⌕</span>
             </div>
@@ -75,9 +78,9 @@ export default function App() {
           </div>
         </div>
         <Routes>
-          <Route path="/" element={<Dashboard />} />
-          <Route path="/images" element={<Images />} />
-          <Route path="/containers" element={<Containers />} />
+          <Route path="/" element={<Dashboard searchQuery={searchQuery} />} />
+          <Route path="/images" element={<Images searchQuery={searchQuery} />} />
+          <Route path="/containers" element={<Containers searchQuery={searchQuery} />} />
           <Route path="*" element={<Navigate to="/" replace />} />
         </Routes>
       </main>

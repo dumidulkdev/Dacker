@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import {
   fetchImageDetails,
   fetchImages,
@@ -8,7 +8,11 @@ import {
 } from "../api";
 import Modal from "../components/Modal";
 
-export default function Images() {
+interface ImagesProps {
+  searchQuery: string;
+}
+
+export default function Images({ searchQuery }: ImagesProps) {
   const [images, setImages] = useState<ImageInfo[]>([]);
   const [selected, setSelected] = useState<ImageInfo | null>(null);
   const [details, setDetails] = useState<Record<string, unknown> | null>(null);
@@ -72,12 +76,12 @@ export default function Images() {
       </div>
       {error ? <div className="text-rose-500">{error}</div> : null}
       <div className="grid gap-4 md:grid-cols-2 xl:grid-cols-3">
-        {images.length === 0 ? (
+        {filteredImages.length === 0 ? (
           <div className="p-6 rounded-2xl border border-dashed border-slate-200 text-muted">
             No images found.
           </div>
         ) : (
-          images.map((image) => (
+          filteredImages.map((image) => (
             <div
               key={image.id}
               className="bg-white border border-slate-200 rounded-2xl p-5 shadow-[0_16px_40px_rgba(15,23,42,0.08)] cursor-pointer"
@@ -219,3 +223,14 @@ export default function Images() {
     </div>
   );
 }
+  const filteredImages = useMemo(() => {
+    const query = searchQuery.trim().toLowerCase();
+    if (!query) {
+      return images;
+    }
+    return images.filter((image) => {
+      const tagText = image.tags.join(" ");
+      const haystack = `${image.id} ${image.short_id} ${tagText}`.toLowerCase();
+      return haystack.includes(query);
+    });
+  }, [images, searchQuery]);

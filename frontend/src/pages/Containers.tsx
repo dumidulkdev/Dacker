@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import {
   containerAction,
   fetchContainerDetails,
@@ -10,7 +10,11 @@ import {
 } from "../api";
 import Modal from "../components/Modal";
 
-export default function Containers() {
+interface ContainersProps {
+  searchQuery: string;
+}
+
+export default function Containers({ searchQuery }: ContainersProps) {
   const [containers, setContainers] = useState<ContainerInfo[]>([]);
   const [selected, setSelected] = useState<ContainerInfo | null>(null);
   const [details, setDetails] = useState<Record<string, unknown> | null>(null);
@@ -85,12 +89,12 @@ export default function Containers() {
       </div>
       {error ? <div className="text-rose-500">{error}</div> : null}
       <div className="grid gap-4 md:grid-cols-2 xl:grid-cols-3">
-        {containers.length === 0 ? (
+        {filteredContainers.length === 0 ? (
           <div className="p-6 rounded-2xl border border-dashed border-slate-200 text-muted">
             No containers found.
           </div>
         ) : (
-          containers.map((container) => (
+          filteredContainers.map((container) => (
             <div
               key={container.id}
               className="bg-white border border-slate-200 rounded-2xl p-5 shadow-[0_16px_40px_rgba(15,23,42,0.08)] cursor-pointer"
@@ -287,3 +291,13 @@ export default function Containers() {
     </div>
   );
 }
+  const filteredContainers = useMemo(() => {
+    const query = searchQuery.trim().toLowerCase();
+    if (!query) {
+      return containers;
+    }
+    return containers.filter((container) => {
+      const haystack = `${container.name} ${container.image} ${container.status}`.toLowerCase();
+      return haystack.includes(query);
+    });
+  }, [containers, searchQuery]);
