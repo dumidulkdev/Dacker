@@ -73,6 +73,17 @@ export default function Containers({ searchQuery }: ContainersProps) {
     loadContainers();
   };
 
+  const filteredContainers = useMemo(() => {
+    const query = searchQuery.trim().toLowerCase();
+    if (!query) {
+      return containers;
+    }
+    return containers.filter((container) => {
+      const haystack = `${container.name} ${container.image} ${container.status}`.toLowerCase();
+      return haystack.includes(query);
+    });
+  }, [containers, searchQuery]);
+
   return (
     <div className="space-y-6">
       <div className="flex flex-wrap items-center justify-between gap-4">
@@ -291,13 +302,3 @@ export default function Containers({ searchQuery }: ContainersProps) {
     </div>
   );
 }
-  const filteredContainers = useMemo(() => {
-    const query = searchQuery.trim().toLowerCase();
-    if (!query) {
-      return containers;
-    }
-    return containers.filter((container) => {
-      const haystack = `${container.name} ${container.image} ${container.status}`.toLowerCase();
-      return haystack.includes(query);
-    });
-  }, [containers, searchQuery]);
