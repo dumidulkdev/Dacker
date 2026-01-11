@@ -12,6 +12,7 @@ export default function Images() {
   const [images, setImages] = useState<ImageInfo[]>([]);
   const [selected, setSelected] = useState<ImageInfo | null>(null);
   const [details, setDetails] = useState<Record<string, unknown> | null>(null);
+  const [showRaw, setShowRaw] = useState(false);
   const [error, setError] = useState<string | null>(null);
 
   const loadImages = async () => {
@@ -30,6 +31,7 @@ export default function Images() {
 
   const openDetails = async (image: ImageInfo) => {
     setSelected(image);
+    setShowRaw(false);
     try {
       const data = await fetchImageDetails(image.id);
       setDetails(data);
@@ -115,11 +117,103 @@ export default function Images() {
           onClose={() => {
             setSelected(null);
             setDetails(null);
+            setShowRaw(false);
           }}
         >
-          <pre className="bg-slate-50 p-3 rounded-xl text-xs max-h-80 overflow-auto border border-slate-200">
-            {JSON.stringify(details, null, 2)}
-          </pre>
+          <div className="grid gap-4 md:grid-cols-2">
+            <div className="bg-slate-50 border border-slate-200 rounded-2xl p-4">
+              <div className="text-sm font-semibold mb-3">Summary</div>
+              <div className="space-y-2 text-sm text-muted">
+                <div className="flex items-center justify-between">
+                  <span>Image ID</span>
+                  <span className="text-ink">{selected.short_id}</span>
+                </div>
+                <div className="flex items-center justify-between">
+                  <span>Size</span>
+                  <span className="text-ink">
+                    {Math.round(selected.size / 1024 / 1024)} MB
+                  </span>
+                </div>
+                <div className="flex items-center justify-between">
+                  <span>Tags</span>
+                  <span className="text-ink">{selected.tags.length}</span>
+                </div>
+                <div className="flex items-center justify-between">
+                  <span>Created</span>
+                  <span className="text-ink">
+                    {details && typeof details.Created === "string"
+                      ? new Date(details.Created).toLocaleString()
+                      : "—"}
+                  </span>
+                </div>
+              </div>
+            </div>
+            <div className="bg-white border border-slate-200 rounded-2xl p-4">
+              <div className="text-sm font-semibold mb-3">Metadata</div>
+              <div className="space-y-3 text-sm">
+                <div>
+                  <div className="text-muted text-xs mb-1">Tags</div>
+                  <div className="flex flex-wrap gap-2">
+                    {selected.tags.length === 0 ? (
+                      <span className="text-muted text-xs">No tags</span>
+                    ) : (
+                      selected.tags.map((tag) => (
+                        <span
+                          key={tag}
+                          className="text-xs px-2.5 py-1 rounded-full bg-brandSoft text-brand border border-brand/10"
+                        >
+                          {tag}
+                        </span>
+                      ))
+                    )}
+                  </div>
+                </div>
+                <div>
+                  <div className="text-muted text-xs mb-1">Platform</div>
+                  <div className="text-ink">
+                    {details && typeof details.Os === "string" ? details.Os : "—"} ·{" "}
+                    {details && typeof details.Architecture === "string"
+                      ? details.Architecture
+                      : "—"}
+                  </div>
+                </div>
+                <div>
+                  <div className="text-muted text-xs mb-1">Labels</div>
+                  <div className="space-y-1 text-sm">
+                    {details &&
+                    typeof details === "object" &&
+                    typeof (details as { Config?: { Labels?: Record<string, string> } }).Config
+                      ?.Labels === "object" ? (
+                      Object.entries(
+                        (details as { Config: { Labels: Record<string, string> } }).Config
+                          .Labels
+                      ).map(([key, value]) => (
+                        <div key={key} className="flex items-center justify-between">
+                          <span className="text-muted">{key}</span>
+                          <span className="text-ink">{value}</span>
+                        </div>
+                      ))
+                    ) : (
+                      <span className="text-muted text-xs">No labels</span>
+                    )}
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div className="flex justify-end">
+            <button
+              className="text-sm text-muted border border-slate-200 px-3 py-1.5 rounded-lg hover:bg-slate-50"
+              onClick={() => setShowRaw((prev) => !prev)}
+            >
+              {showRaw ? "Hide raw JSON" : "View raw JSON"}
+            </button>
+          </div>
+          {showRaw ? (
+            <pre className="bg-slate-50 p-3 rounded-xl text-xs max-h-80 overflow-auto border border-slate-200">
+              {JSON.stringify(details, null, 2)}
+            </pre>
+          ) : null}
         </Modal>
       ) : null}
     </div>

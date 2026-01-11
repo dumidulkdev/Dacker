@@ -15,6 +15,7 @@ export default function Containers() {
   const [selected, setSelected] = useState<ContainerInfo | null>(null);
   const [details, setDetails] = useState<Record<string, unknown> | null>(null);
   const [logs, setLogs] = useState<string>("");
+  const [showRaw, setShowRaw] = useState(false);
   const [error, setError] = useState<string | null>(null);
 
   const loadContainers = async () => {
@@ -33,6 +34,7 @@ export default function Containers() {
 
   const openDetails = async (container: ContainerInfo) => {
     setSelected(container);
+    setShowRaw(false);
     try {
       const [detailData, logData] = await Promise.all([
         fetchContainerDetails(container.id),
@@ -156,22 +158,130 @@ export default function Containers() {
             setSelected(null);
             setDetails(null);
             setLogs("");
+            setShowRaw(false);
           }}
         >
           <div className="grid gap-4 lg:grid-cols-2">
-            <div>
-              <h4 className="font-semibold mb-2">Details</h4>
-              <pre className="bg-slate-50 p-3 rounded-xl text-xs max-h-80 overflow-auto border border-slate-200">
-                {JSON.stringify(details, null, 2)}
-              </pre>
+            <div className="space-y-4">
+              <div className="bg-slate-50 border border-slate-200 rounded-2xl p-4">
+                <div className="text-sm font-semibold mb-3">Summary</div>
+                <div className="space-y-2 text-sm text-muted">
+                  <div className="flex items-center justify-between">
+                    <span>Status</span>
+                    <span className="text-ink capitalize">{selected.status}</span>
+                  </div>
+                  <div className="flex items-center justify-between">
+                    <span>Image</span>
+                    <span className="text-ink">{selected.image}</span>
+                  </div>
+                  <div className="flex items-center justify-between">
+                    <span>Created</span>
+                    <span className="text-ink">
+                      {details && typeof details.Created === "string"
+                        ? new Date(details.Created).toLocaleString()
+                        : "—"}
+                    </span>
+                  </div>
+                  <div className="flex items-center justify-between">
+                    <span>Container ID</span>
+                    <span className="text-ink">{selected.id.slice(0, 12)}</span>
+                  </div>
+                </div>
+              </div>
+              <div className="bg-white border border-slate-200 rounded-2xl p-4">
+                <div className="text-sm font-semibold mb-3">Runtime</div>
+                <div className="space-y-2 text-sm text-muted">
+                  <div className="flex items-center justify-between">
+                    <span>State</span>
+                    <span className="text-ink capitalize">
+                      {details && typeof details.State === "object"
+                        ? String((details.State as { Status?: string }).Status ?? "—")
+                        : "—"}
+                    </span>
+                  </div>
+                  <div className="flex items-center justify-between">
+                    <span>Started</span>
+                    <span className="text-ink">
+                      {details && typeof details.State === "object" &&
+                      typeof (details.State as { StartedAt?: string }).StartedAt === "string"
+                        ? new Date(
+                            (details.State as { StartedAt?: string }).StartedAt as string
+                          ).toLocaleString()
+                        : "—"}
+                    </span>
+                  </div>
+                  <div className="flex items-center justify-between">
+                    <span>Restart Count</span>
+                    <span className="text-ink">
+                      {details && typeof details.RestartCount === "number"
+                        ? details.RestartCount
+                        : "—"}
+                    </span>
+                  </div>
+                </div>
+              </div>
+              <div className="bg-white border border-slate-200 rounded-2xl p-4">
+                <div className="text-sm font-semibold mb-3">Ports</div>
+                <div className="space-y-2 text-sm text-muted">
+                  {details &&
+                  typeof details.NetworkSettings === "object" &&
+                  typeof (details.NetworkSettings as { Ports?: Record<string, unknown> }).Ports ===
+                    "object" ? (
+                    Object.entries(
+                      (details.NetworkSettings as { Ports?: Record<string, unknown> }).Ports ?? {}
+                    ).map(([key, value]) => (
+                      <div key={key} className="flex items-center justify-between">
+                        <span>{key}</span>
+                        <span className="text-ink">
+                          {value ? JSON.stringify(value) : "—"}
+                        </span>
+                      </div>
+                    ))
+                  ) : (
+                    <span className="text-muted text-xs">No exposed ports</span>
+                  )}
+                </div>
+              </div>
+              <div className="bg-white border border-slate-200 rounded-2xl p-4">
+                <div className="text-sm font-semibold mb-3">Environment</div>
+                <div className="space-y-1 text-xs text-muted max-h-40 overflow-auto">
+                  {details &&
+                  typeof details.Config === "object" &&
+                  Array.isArray((details.Config as { Env?: string[] }).Env) ? (
+                    (details.Config as { Env: string[] }).Env.map((item) => (
+                      <div key={item} className="flex items-start justify-between gap-4">
+                        <span className="truncate">{item.split("=")[0]}</span>
+                        <span className="text-ink truncate">
+                          {item.split("=").slice(1).join("=") || "—"}
+                        </span>
+                      </div>
+                    ))
+                  ) : (
+                    <span className="text-muted text-xs">No environment variables</span>
+                  )}
+                </div>
+              </div>
             </div>
-            <div>
-              <h4 className="font-semibold mb-2">Logs</h4>
-              <pre className="bg-slate-50 p-3 rounded-xl text-xs max-h-80 overflow-auto border border-slate-200">
+            <div className="bg-white border border-slate-200 rounded-2xl p-4">
+              <div className="text-sm font-semibold mb-3">Logs</div>
+              <pre className="bg-slate-50 p-3 rounded-xl text-xs max-h-[28rem] overflow-auto border border-slate-200">
                 {logs || "No logs"}
               </pre>
             </div>
           </div>
+          <div className="flex justify-end">
+            <button
+              className="text-sm text-muted border border-slate-200 px-3 py-1.5 rounded-lg hover:bg-slate-50"
+              onClick={() => setShowRaw((prev) => !prev)}
+            >
+              {showRaw ? "Hide raw JSON" : "View raw JSON"}
+            </button>
+          </div>
+          {showRaw ? (
+            <pre className="bg-slate-50 p-3 rounded-xl text-xs max-h-80 overflow-auto border border-slate-200">
+              {JSON.stringify(details, null, 2)}
+            </pre>
+          ) : null}
         </Modal>
       ) : null}
     </div>
