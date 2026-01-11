@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
 import { Navigate, Route, Routes } from "react-router-dom";
+import { FiSearch, FiUser } from "react-icons/fi";
 import { changePassword, clearToken, getToken, login } from "./api";
 import Sidebar from "./components/Sidebar";
 import Modal from "./components/Modal";
@@ -61,15 +62,11 @@ export default function App() {
                 value={searchQuery}
                 onChange={(event) => setSearchQuery(event.target.value)}
               />
-              <img
-                src="/icons/search.svg"
-                alt=""
-                className="absolute left-3 top-2.5 h-4 w-4 opacity-70"
-              />
+              <FiSearch className="absolute left-3 top-2.5 h-4 w-4 text-slate-400" />
             </div>
             <div className="flex items-center gap-2 bg-white border border-slate-200 rounded-xl px-3 py-2 text-sm">
-              <span className="h-7 w-7 rounded-full bg-brandSoft border border-brand/10 flex items-center justify-center">
-                <img src="/icons/user.svg" alt="" className="h-4 w-4" />
+              <span className="h-7 w-7 rounded-full bg-brandSoft border border-brand/10 flex items-center justify-center text-brand">
+                <FiUser className="h-4 w-4" />
               </span>
               <span className="text-muted">Admin</span>
             </div>

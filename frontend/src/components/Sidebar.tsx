@@ -1,9 +1,10 @@
 import { NavLink } from "react-router-dom";
+import { FiBox, FiGrid, FiLayers } from "react-icons/fi";
 
 const navItems = [
-  { label: "Dashboard", to: "/", icon: "/icons/dashboard.svg" },
-  { label: "Images", to: "/images", icon: "/icons/images.svg" },
-  { label: "Containers", to: "/containers", icon: "/icons/containers.svg" }
+  { label: "Dashboard", to: "/", icon: FiGrid },
+  { label: "Images", to: "/images", icon: FiLayers },
+  { label: "Containers", to: "/containers", icon: FiBox }
 ];
 
 export default function Sidebar() {
@@ -32,8 +33,8 @@ export default function Sidebar() {
             }
             end={item.to === "/"}
           >
-            <span className="h-9 w-9 rounded-xl bg-white border border-slate-200 flex items-center justify-center">
-              <img src={item.icon} alt="" className="h-5 w-5" />
+            <span className="h-9 w-9 rounded-xl bg-white border border-slate-200 flex items-center justify-center text-slate-500">
+              <item.icon className="h-4 w-4" />
             </span>
             {item.label}
           </NavLink>
