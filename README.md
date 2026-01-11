@@ -99,6 +99,3 @@ npm run dev
 - Access to `/var/run/docker.sock` is required to list and manage containers/images.
 - The app is packaged as a single Docker image containing both backend and frontend.
 
-## License
-
-Specify your license here.
