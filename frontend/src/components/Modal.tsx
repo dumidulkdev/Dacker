@@ -18,12 +18,6 @@ export default function Modal({ title, onClose, children }: ModalProps) {
       >
         <div className="flex items-center justify-between mb-4">
           <h3 className="text-lg font-semibold">{title}</h3>
-          <button
-            className="px-3 py-1 rounded-lg bg-slate-100 border border-slate-200 text-sm text-muted"
-            onClick={onClose}
-          >
-            Close
-          </button>
         </div>
         <div className="grid gap-4">{children}</div>
       </div>
