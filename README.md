@@ -9,7 +9,6 @@ Dacker is a modern Docker monitoring dashboard that provides real-time container
 - Image and container management (start/stop/restart/update/delete)
 - Detailed container logs and metadata views
 - Real-time search across containers and images
-- Docker Hub-ready single image deployment
 
 ## Tech Stack
 
