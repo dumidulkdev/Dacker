@@ -11,9 +11,7 @@ export default function Sidebar() {
   return (
     <aside className="bg-surface border-r border-slate-200 px-6 py-8 flex flex-col gap-8">
       <div className="flex items-center gap-3">
-        <span className="bg-brand text-white font-semibold rounded-xl px-3 py-2 shadow-sm">
-          D
-        </span>
+        <img src="/logo.png" alt="Dacker logo" className="h-10 w-10 rounded-xl object-contain" />
         <div>
           <div className="text-lg font-semibold">Dacker</div>
           <div className="text-xs text-muted">Container workspace</div>
