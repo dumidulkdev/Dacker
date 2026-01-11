@@ -121,10 +121,14 @@ if assets_dir.exists():
 def serve_spa(full_path: str):
     if full_path.startswith("api"):
         raise HTTPException(status_code=404, detail="Not found")
-    if full_path == "favicon.ico":
-        favicon_path = static_dir / "favicon.ico"
-        if favicon_path.exists():
-            return FileResponse(favicon_path)
+    if full_path in {"favicon.ico", "logo.png"}:
+        asset_path = static_dir / full_path
+        if asset_path.exists():
+            return FileResponse(asset_path)
+    if full_path:
+        asset_path = static_dir / full_path
+        if asset_path.exists() and asset_path.is_file():
+            return FileResponse(asset_path)
     index_path = static_dir / "index.html"
     if index_path.exists():
         return FileResponse(index_path)

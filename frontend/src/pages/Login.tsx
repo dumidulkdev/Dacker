@@ -27,8 +27,10 @@ export default function Login({ onLogin }: LoginProps) {
     <div className="min-h-screen flex items-center justify-center bg-canvas px-4">
       <div className="w-full max-w-md bg-white border border-slate-200 rounded-3xl p-8 shadow-[0_25px_60px_rgba(15,23,42,0.12)]">
         <div className="flex items-center justify-center gap-2 text-sm text-muted">
-          <img src="/logo.png" alt="Dacker logo" className="h-8 w-8 object-contain" />
-          Dacker
+          <div className="h-9 w-9 rounded-xl bg-brandSoft border border-brand/10 flex items-center justify-center">
+            <img src="/logo.png" alt="Dacker logo" className="h-5 w-5 object-contain" />
+          </div>
+          <span className="font-medium text-ink">Dacker</span>
         </div>
         <h1 className="text-2xl font-semibold text-center mt-4">Sign in</h1>
         <p className="text-muted text-sm text-center mt-1">
