@@ -1,5 +1,7 @@
 # Dacker
 
+![Dacker dashboard thumbnail](https://github.com/dumidulkdev/Dacker/blob/master/images/thumbnail.png?raw=true)
+
 Dacker is a modern Docker monitoring dashboard that provides real-time container insights, image management, and admin access in a single Docker image.
 
 ## Features
@@ -97,4 +99,3 @@ npm run dev
 
 - Access to `/var/run/docker.sock` is required to list and manage containers/images.
 - The app is packaged as a single Docker image containing both backend and frontend.
-
