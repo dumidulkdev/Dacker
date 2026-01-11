@@ -72,19 +72,19 @@ export default function Containers() {
       <div className="flex flex-wrap items-center justify-between gap-4">
         <div>
           <h1 className="text-3xl font-semibold">Containers</h1>
-          <p className="text-slate-500">Manage lifecycle and inspect runtime stats.</p>
+          <p className="text-muted">Manage lifecycle and inspect runtime stats.</p>
         </div>
         <button
-          className="px-4 py-2 rounded-lg bg-white border border-slate-200 hover:bg-slate-50"
+          className="px-4 py-2 rounded-xl bg-white border border-slate-200 hover:bg-slate-50 text-sm"
           onClick={loadContainers}
         >
           Refresh
         </button>
       </div>
-      {error ? <div className="text-red-500">{error}</div> : null}
+      {error ? <div className="text-rose-500">{error}</div> : null}
       <div className="grid gap-4 md:grid-cols-2 xl:grid-cols-3">
         {containers.length === 0 ? (
-          <div className="p-6 rounded-2xl border border-dashed border-slate-200 text-slate-500">
+          <div className="p-6 rounded-2xl border border-dashed border-slate-200 text-muted">
             No containers found.
           </div>
         ) : (
@@ -95,51 +95,51 @@ export default function Containers() {
               onClick={() => openDetails(container)}
             >
               <div className="text-lg font-semibold">{container.name}</div>
-              <div className="text-xs text-slate-500">{container.image}</div>
+              <div className="text-xs text-muted">{container.image}</div>
               <div className="flex flex-wrap gap-2 my-3">
                 <span
                   className={`text-xs px-3 py-1 rounded-full ${
                     container.status === "running"
                       ? "bg-emerald-50 text-emerald-600 border border-emerald-100"
-                      : "bg-red-50 text-red-600 border border-red-200"
+                      : "bg-rose-50 text-rose-600 border border-rose-200"
                   }`}
                 >
                   {container.status}
                 </span>
-                <span className="text-xs px-3 py-1 rounded-full bg-blue-50 text-blue-600 border border-blue-100">
+                <span className="text-xs px-3 py-1 rounded-full bg-brandSoft text-brand border border-brand/10">
                   CPU {container.stats?.cpu_percent?.toFixed(1) ?? "0.0"}%
                 </span>
-                <span className="text-xs px-3 py-1 rounded-full bg-blue-50 text-blue-600 border border-blue-100">
+                <span className="text-xs px-3 py-1 rounded-full bg-slate-50 text-muted border border-slate-200">
                   MEM {container.stats?.mem_percent?.toFixed(1) ?? "0.0"}%
                 </span>
               </div>
               <div className="flex flex-wrap gap-2" onClick={(event) => event.stopPropagation()}>
                 <button
-                  className="px-3 py-1 rounded-lg bg-white border border-slate-200 hover:bg-slate-50"
+                  className="px-3 py-1 rounded-lg bg-white border border-slate-200 hover:bg-slate-50 text-sm"
                   onClick={() => handleAction(container.id, "start")}
                 >
                   Start
                 </button>
                 <button
-                  className="px-3 py-1 rounded-lg bg-white border border-slate-200 hover:bg-slate-50"
+                  className="px-3 py-1 rounded-lg bg-white border border-slate-200 hover:bg-slate-50 text-sm"
                   onClick={() => handleAction(container.id, "stop")}
                 >
                   Stop
                 </button>
                 <button
-                  className="px-3 py-1 rounded-lg bg-white border border-slate-200 hover:bg-slate-50"
+                  className="px-3 py-1 rounded-lg bg-white border border-slate-200 hover:bg-slate-50 text-sm"
                   onClick={() => handleAction(container.id, "restart")}
                 >
                   Restart
                 </button>
                 <button
-                  className="px-3 py-1 rounded-lg bg-white border border-slate-200 hover:bg-slate-50"
+                  className="px-3 py-1 rounded-lg bg-white border border-slate-200 hover:bg-slate-50 text-sm"
                   onClick={() => handleUpdate(container.id)}
                 >
                   Update
                 </button>
                 <button
-                  className="px-3 py-1 rounded-lg bg-red-50 text-red-600 border border-red-200"
+                  className="px-3 py-1 rounded-lg bg-rose-50 text-rose-600 border border-rose-200 text-sm"
                   onClick={() => handleRemove(container.id)}
                 >
                   Delete

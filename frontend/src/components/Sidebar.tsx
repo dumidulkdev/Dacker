@@ -8,14 +8,14 @@ const navItems = [
 
 export default function Sidebar() {
   return (
-    <aside className="bg-white border-r border-slate-200 px-6 py-8 flex flex-col gap-8">
+    <aside className="bg-surface border-r border-slate-200 px-6 py-8 flex flex-col gap-8">
       <div className="flex items-center gap-3">
-        <span className="bg-slate-900 text-white font-bold rounded-xl px-3 py-2">
+        <span className="bg-brand text-white font-semibold rounded-xl px-3 py-2 shadow-sm">
           D
         </span>
         <div>
           <div className="text-lg font-semibold">Dacker</div>
-          <div className="text-xs text-slate-500">Docker command center</div>
+          <div className="text-xs text-muted">Container workspace</div>
         </div>
       </div>
       <nav className="flex flex-col gap-2">
@@ -24,19 +24,28 @@ export default function Sidebar() {
             key={item.to}
             to={item.to}
             className={({ isActive }) =>
-              `px-4 py-2 rounded-xl border transition ${
+              `px-4 py-2 rounded-xl border transition flex items-center gap-3 ${
                 isActive
-                  ? "text-slate-900 bg-blue-50 border-blue-200"
-                  : "text-slate-600 border-transparent hover:text-slate-900 hover:border-slate-200"
+                  ? "text-brand bg-brandSoft border-brand/20"
+                  : "text-muted border-transparent hover:text-ink hover:border-slate-200"
               }`
             }
             end={item.to === "/"}
           >
+            <span
+              className={`h-2.5 w-2.5 rounded-full ${
+                item.to === "/"
+                  ? "bg-brand"
+                  : item.to === "/images"
+                  ? "bg-[#F9A826]"
+                  : "bg-[#23C9A6]"
+              }`}
+            />
             {item.label}
           </NavLink>
         ))}
       </nav>
-      <div className="mt-auto text-xs text-slate-400">Local socket access required</div>
+      <div className="mt-auto text-xs text-muted">Local socket access required</div>
     </aside>
   );
 }

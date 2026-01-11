@@ -4,23 +4,32 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Dacker</title>
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+    />
     <script src="https://cdn.tailwindcss.com"></script>
     <script>
       tailwind.config = {
         theme: {
           extend: {
             colors: {
-              slatebg: "#0b0d12",
-              card: "rgba(19,24,37,0.78)",
-              accent: "#4ae3b2",
-              accent2: "#5a92ff"
+              brand: "#6D5DF6",
+              brandSoft: "#F1EFFF",
+              ink: "#1F2340",
+              muted: "#6C728A",
+              surface: "#FFFFFF",
+              canvas: "#F5F6FB"
+            },
+            fontFamily: {
+              sans: ["Plus Jakarta Sans", "system-ui", "sans-serif"]
             }
           }
         }
       };
     </script>
   </head>
-  <body class="bg-[#f6f7fb] text-slate-900">
+  <body class="bg-canvas text-ink font-sans">
     <div id="root"></div>
     <script type="module" src="/src/main.tsx"></script>
   </body>

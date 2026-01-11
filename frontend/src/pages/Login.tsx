@@ -24,38 +24,39 @@ export default function Login({ onLogin }: LoginProps) {
   };
 
   return (
-    <div className="min-h-screen flex items-center justify-center bg-[#f6f7fb] px-4">
-      <div className="w-full max-w-sm bg-white border border-slate-200 rounded-2xl p-8 shadow-[0_18px_40px_rgba(15,23,42,0.08)]">
-        <div className="text-xs uppercase tracking-[0.2em] text-slate-400 text-center">
+    <div className="min-h-screen flex items-center justify-center bg-canvas px-4">
+      <div className="w-full max-w-md bg-white border border-slate-200 rounded-3xl p-8 shadow-[0_25px_60px_rgba(15,23,42,0.12)]">
+        <div className="flex items-center justify-center gap-2 text-sm text-muted">
+          <span className="h-2 w-2 rounded-full bg-brand" />
           Dacker
         </div>
-        <h1 className="text-2xl font-semibold text-center mt-3">Sign in</h1>
-        <p className="text-slate-500 text-sm text-center mt-1">
+        <h1 className="text-2xl font-semibold text-center mt-4">Sign in</h1>
+        <p className="text-muted text-sm text-center mt-1">
           Enter your credentials to continue.
         </p>
-        <form onSubmit={handleSubmit} className="flex flex-col gap-3 mt-6">
-          <label className="text-xs text-slate-500 flex flex-col gap-1">
+        <form onSubmit={handleSubmit} className="flex flex-col gap-4 mt-6">
+          <label className="text-xs text-muted flex flex-col gap-2">
             Username
             <input
-              className="bg-white border border-slate-200 rounded-lg px-3 py-2 text-slate-900 focus:outline-none focus:ring-2 focus:ring-blue-200"
+              className="bg-white border border-slate-200 rounded-xl px-4 py-2.5 text-ink focus:outline-none focus:ring-2 focus:ring-brand/20"
               value={username}
               onChange={(event) => setUsername(event.target.value)}
               placeholder="admin"
             />
           </label>
-          <label className="text-xs text-slate-500 flex flex-col gap-1">
+          <label className="text-xs text-muted flex flex-col gap-2">
             Password
             <input
               type="password"
-              className="bg-white border border-slate-200 rounded-lg px-3 py-2 text-slate-900 focus:outline-none focus:ring-2 focus:ring-blue-200"
+              className="bg-white border border-slate-200 rounded-xl px-4 py-2.5 text-ink focus:outline-none focus:ring-2 focus:ring-brand/20"
               value={password}
               onChange={(event) => setPassword(event.target.value)}
               placeholder="admin"
             />
           </label>
-          {error ? <div className="text-red-500 text-sm">{error}</div> : null}
+          {error ? <div className="text-rose-500 text-sm">{error}</div> : null}
           <button
-            className="mt-2 bg-blue-600 text-white font-semibold rounded-lg px-4 py-2 hover:bg-blue-700 transition"
+            className="mt-2 bg-brand text-white font-semibold rounded-xl px-4 py-2.5 hover:bg-[#5b4ee6] transition"
             type="submit"
             disabled={loading}
           >

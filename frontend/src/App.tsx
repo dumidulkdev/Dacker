@@ -47,17 +47,32 @@ export default function App() {
   }
 
   return (
-    <div className="min-h-screen grid lg:grid-cols-[260px_1fr] bg-[#f6f7fb]">
+    <div className="min-h-screen grid lg:grid-cols-[260px_1fr] bg-canvas">
       <Sidebar />
-      <main className="p-6 lg:p-10">
-        <div className="flex items-center justify-between mb-6">
-          <div className="text-xs uppercase tracking-[0.12em] text-slate-500">Admin workspace</div>
-          <button
-            className="px-3 py-1 rounded-lg bg-white border border-slate-200 hover:bg-slate-50"
-            onClick={handleLogout}
-          >
-            Logout
-          </button>
+      <main className="p-6 lg:p-10 space-y-6">
+        <div className="flex flex-wrap items-center justify-between gap-4">
+          <div className="text-sm font-semibold text-muted">Dashboard</div>
+          <div className="flex items-center gap-3">
+            <div className="relative">
+              <input
+                className="pl-9 pr-4 py-2 rounded-xl border border-slate-200 bg-white text-sm focus:outline-none focus:ring-2 focus:ring-brand/20"
+                placeholder="Search containers, images..."
+              />
+              <span className="absolute left-3 top-2.5 text-slate-400 text-sm">⌕</span>
+            </div>
+            <div className="flex items-center gap-2 bg-white border border-slate-200 rounded-xl px-3 py-2 text-sm">
+              <span className="h-7 w-7 rounded-full bg-brand text-white flex items-center justify-center text-xs font-semibold">
+                DA
+              </span>
+              <span className="text-muted">Admin</span>
+            </div>
+            <button
+              className="px-3 py-2 rounded-xl bg-white border border-slate-200 hover:bg-slate-50 text-sm"
+              onClick={handleLogout}
+            >
+              Logout
+            </button>
+          </div>
         </div>
         <Routes>
           <Route path="/" element={<Dashboard />} />

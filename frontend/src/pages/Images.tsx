@@ -59,19 +59,19 @@ export default function Images() {
       <div className="flex flex-wrap items-center justify-between gap-4">
         <div>
           <h1 className="text-3xl font-semibold">Images</h1>
-          <p className="text-slate-500">Browse local images and inspect metadata.</p>
+          <p className="text-muted">Browse local images and inspect metadata.</p>
         </div>
         <button
-          className="px-4 py-2 rounded-lg bg-white border border-slate-200 hover:bg-slate-50"
+          className="px-4 py-2 rounded-xl bg-white border border-slate-200 hover:bg-slate-50 text-sm"
           onClick={loadImages}
         >
           Refresh
         </button>
       </div>
-      {error ? <div className="text-red-500">{error}</div> : null}
+      {error ? <div className="text-rose-500">{error}</div> : null}
       <div className="grid gap-4 md:grid-cols-2 xl:grid-cols-3">
         {images.length === 0 ? (
-          <div className="p-6 rounded-2xl border border-dashed border-slate-200 text-slate-500">
+          <div className="p-6 rounded-2xl border border-dashed border-slate-200 text-muted">
             No images found.
           </div>
         ) : (
@@ -82,24 +82,24 @@ export default function Images() {
               onClick={() => openDetails(image)}
             >
               <div className="text-lg font-semibold">{image.tags[0] ?? image.short_id}</div>
-              <div className="text-xs text-slate-500">{image.id.slice(0, 18)}</div>
+              <div className="text-xs text-muted">{image.id.slice(0, 18)}</div>
               <div className="flex flex-wrap gap-2 my-3">
-                <span className="text-xs px-3 py-1 rounded-full bg-blue-50 text-blue-600 border border-blue-100">
+                <span className="text-xs px-3 py-1 rounded-full bg-brandSoft text-brand border border-brand/10">
                   {image.tags.length} tags
                 </span>
-                <span className="text-xs px-3 py-1 rounded-full bg-blue-50 text-blue-600 border border-blue-100">
+                <span className="text-xs px-3 py-1 rounded-full bg-slate-50 text-muted border border-slate-200">
                   {Math.round(image.size / 1024 / 1024)} MB
                 </span>
               </div>
               <div className="flex flex-wrap gap-2" onClick={(event) => event.stopPropagation()}>
                 <button
-                  className="px-3 py-1 rounded-lg bg-white border border-slate-200 hover:bg-slate-50"
+                  className="px-3 py-1 rounded-lg bg-white border border-slate-200 hover:bg-slate-50 text-sm"
                   onClick={() => handleUpdate(image.id)}
                 >
                   Update
                 </button>
                 <button
-                  className="px-3 py-1 rounded-lg bg-red-50 text-red-600 border border-red-200"
+                  className="px-3 py-1 rounded-lg bg-rose-50 text-rose-600 border border-rose-200 text-sm"
                   onClick={() => handleRemove(image.id)}
                 >
                   Delete
