@@ -60,6 +60,18 @@ export default function Images({ searchQuery }: ImagesProps) {
     loadImages();
   };
 
+  const filteredImages = useMemo(() => {
+    const query = searchQuery.trim().toLowerCase();
+    if (!query) {
+      return images;
+    }
+    return images.filter((image) => {
+      const tagText = image.tags.join(" ");
+      const haystack = `${image.id} ${image.short_id} ${tagText}`.toLowerCase();
+      return haystack.includes(query);
+    });
+  }, [images, searchQuery]);
+
   return (
     <div className="space-y-6">
       <div className="flex flex-wrap items-center justify-between gap-4">
@@ -223,14 +235,3 @@ export default function Images({ searchQuery }: ImagesProps) {
     </div>
   );
 }
-  const filteredImages = useMemo(() => {
-    const query = searchQuery.trim().toLowerCase();
-    if (!query) {
-      return images;
-    }
-    return images.filter((image) => {
-      const tagText = image.tags.join(" ");
-      const haystack = `${image.id} ${image.short_id} ${tagText}`.toLowerCase();
-      return haystack.includes(query);
-    });
-  }, [images, searchQuery]);
