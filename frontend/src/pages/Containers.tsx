@@ -21,14 +21,20 @@ export default function Containers({ searchQuery }: ContainersProps) {
   const [logs, setLogs] = useState<string>("");
   const [showRaw, setShowRaw] = useState(false);
   const [error, setError] = useState<string | null>(null);
+  const [isLoading, setIsLoading] = useState(false);
+  const [actionLoadingId, setActionLoadingId] = useState<string | null>(null);
+  const [actionLabel, setActionLabel] = useState<string | null>(null);
 
   const loadContainers = async () => {
+    setIsLoading(true);
     try {
       const data = await fetchContainers();
       setContainers(data);
       setError(null);
     } catch (err) {
       setError((err as Error).message);
+    } finally {
+      setIsLoading(false);
     }
   };
 
@@ -53,24 +59,45 @@ export default function Containers({ searchQuery }: ContainersProps) {
   };
 
   const handleAction = async (id: string, action: "start" | "stop" | "restart") => {
-    await containerAction(id, action);
-    loadContainers();
+    setActionLoadingId(id);
+    setActionLabel(action);
+    try {
+      await containerAction(id, action);
+      loadContainers();
+    } finally {
+      setActionLoadingId(null);
+      setActionLabel(null);
+    }
   };
 
   const handleUpdate = async (id: string) => {
     if (!window.confirm("Pull latest image and restart container?")) {
       return;
     }
-    await updateContainer(id);
-    loadContainers();
+    setActionLoadingId(id);
+    setActionLabel("update");
+    try {
+      await updateContainer(id);
+      loadContainers();
+    } finally {
+      setActionLoadingId(null);
+      setActionLabel(null);
+    }
   };
 
   const handleRemove = async (id: string) => {
     if (!window.confirm("Remove this container?")) {
       return;
     }
-    await removeContainer(id);
-    loadContainers();
+    setActionLoadingId(id);
+    setActionLabel("delete");
+    try {
+      await removeContainer(id);
+      loadContainers();
+    } finally {
+      setActionLoadingId(null);
+      setActionLabel(null);
+    }
   };
 
   const filteredContainers = useMemo(() => {
@@ -99,7 +126,16 @@ export default function Containers({ searchQuery }: ContainersProps) {
         </button>
       </div>
       {error ? <div className="text-rose-500">{error}</div> : null}
-      <div className="grid gap-4 md:grid-cols-2 xl:grid-cols-3">
+      <div className="relative">
+        {isLoading ? (
+          <div className="absolute inset-0 z-10 flex items-center justify-center rounded-2xl bg-white/70 backdrop-blur-sm border border-slate-200">
+            <div className="flex items-center gap-3 text-sm text-muted">
+              <span className="h-5 w-5 rounded-full border-2 border-brand border-t-transparent animate-spin" />
+              Loading containers...
+            </div>
+          </div>
+        ) : null}
+        <div className="grid gap-4 md:grid-cols-2 xl:grid-cols-3">
         {filteredContainers.length === 0 ? (
           <div className="p-6 rounded-2xl border border-dashed border-slate-200 text-muted">
             No containers found.
@@ -134,37 +170,45 @@ export default function Containers({ searchQuery }: ContainersProps) {
                 <button
                   className="px-3 py-1 rounded-lg bg-white border border-slate-200 hover:bg-slate-50 text-sm"
                   onClick={() => handleAction(container.id, "start")}
+                  disabled={actionLoadingId === container.id}
                 >
-                  Start
+                  {actionLoadingId === container.id && actionLabel === "start" ? "Starting..." : "Start"}
                 </button>
                 <button
                   className="px-3 py-1 rounded-lg bg-white border border-slate-200 hover:bg-slate-50 text-sm"
                   onClick={() => handleAction(container.id, "stop")}
+                  disabled={actionLoadingId === container.id}
                 >
-                  Stop
+                  {actionLoadingId === container.id && actionLabel === "stop" ? "Stopping..." : "Stop"}
                 </button>
                 <button
                   className="px-3 py-1 rounded-lg bg-white border border-slate-200 hover:bg-slate-50 text-sm"
                   onClick={() => handleAction(container.id, "restart")}
+                  disabled={actionLoadingId === container.id}
                 >
-                  Restart
+                  {actionLoadingId === container.id && actionLabel === "restart"
+                    ? "Restarting..."
+                    : "Restart"}
                 </button>
                 <button
                   className="px-3 py-1 rounded-lg bg-white border border-slate-200 hover:bg-slate-50 text-sm"
                   onClick={() => handleUpdate(container.id)}
+                  disabled={actionLoadingId === container.id}
                 >
-                  Update
+                  {actionLoadingId === container.id && actionLabel === "update" ? "Updating..." : "Update"}
                 </button>
                 <button
                   className="px-3 py-1 rounded-lg bg-rose-50 text-rose-600 border border-rose-200 text-sm"
                   onClick={() => handleRemove(container.id)}
+                  disabled={actionLoadingId === container.id}
                 >
-                  Delete
+                  {actionLoadingId === container.id && actionLabel === "delete" ? "Deleting..." : "Delete"}
                 </button>
               </div>
             </div>
           ))
         )}
+        </div>
       </div>
       {selected ? (
         <Modal
