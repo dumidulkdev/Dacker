@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Dacker</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+      tailwind.config = {
+        theme: {
+          extend: {
+            colors: {
+              slatebg: "#0b0d12",
+              card: "rgba(19,24,37,0.78)",
+              accent: "#4ae3b2",
+              accent2: "#5a92ff"
+            }
+          }
+        }
+      };
+    </script>
+  </head>
+  <body class="bg-[#f6f7fb] text-slate-900">
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>
